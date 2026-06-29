@@ -1,0 +1,454 @@
+<!DOCTYPE html> 
+<html lang="ru"> 
+<head> 
+<meta charset="UTF-8"> 
+<meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+<title>Изучение Эстонского</title> 
+<style> 
+body { font-family: Arial, sans-serif; background-color: #f4f4f9; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; padding: 20px; box-sizing: border-box; } 
+.card { background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); text-align: center; width: 100%; max-width: 500px; } 
+h1 { color: #333; font-size: 24px; margin-bottom: 20px; } 
+label { display: block; text-align: left; margin-top: 10px; font-weight: bold; color: #555; font-size: 14px; } 
+select, input, button { width: 100%; padding: 12px; margin: 8px 0; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; font-size: 16px; } 
+button { background-color: #0072c6; color: white; border: none; cursor: pointer; font-weight: bold; transition: background 0.2s; } 
+button:hover { background-color: #005a9e; } 
+.stats { font-size: 14px; color: #666; margin-top: 15px; display: flex; justify-content: space-between; } 
+.feedback { font-weight: bold; margin-top: 15px; min-height: 20px; font-size: 18px; } 
+.correct { color: #2e7d32; } 
+.wrong { color: #c62828; }
+.hidden { display: none; } 
+.options-container { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 15px; } 
+.option-btn { background-color: #f0f4f8; color: #333; border: 1px solid #cbd5e1; font-weight: normal; text-align: left; padding: 14px; margin: 0; } 
+.option-btn:hover { background-color: #e2e8f0; } 
+</style> 
+</head> 
+<body> 
+<div class="card"> 
+<!-- Экран настроек --> 
+<div id="setup-screen">
+<h1>Эстонский язык</h1> 
+<label for="category-select">Выберите категорию:</label> 
+<select id="category-select">
+<option value="all">Учить ВСЁ (перемешать категории)</option> 
+<option value="elukutsed">Профессии (Elukutsed)</option> 
+<option value="aastaajad">Времена года (Aastaajad)</option> 
+<option value="emotsioonid">Эмоции и действия (Emotsioonid)</option> 
+<option value="esik">Прихожая (Esik)</option>
+<option value="vaba_aeg">Хобби и свободное время (Vaba aeg)</option> 
+<option value="hooned">Здания и учреждения (Hooned ja asutused)</option> 
+<option value="ilm">Погода (Ilm)</option> 
+<option value="kaassõnad">Предлоги / Послеслоги (Kaassõnad)</option> 
+<option value="kalad">Рыбы (Kalad)</option> 
+<option value="klassiruum">Классная комната (Klassiruum)</option> 
+<option value="kodu_elu">Дом и повседневная жизнь (Kodu ja igapäevaelu)</option> 
+<option value="kodumasinad">Бытовая техника (Kodumasinad)</option> 
+<option value="kool_kontor">Школа и офис (Kool ja kontor)</option> 
+<option value="kujundid">Геометрические фигуры (Kujundid)</option> 
+<option value="koogiviljad">Овощи (Köögiviljad)</option> 
+<option value="kook">Кухня (Köök)</option> 
+<option value="lastetuba">Детская комната (Lastetuba)</option> 
+<option value="liiklus">Дорожное движение (Liiklus)</option> 
+<option value="liikumine">Глаголы движения (Liikumine)</option> 
+<option value="lilled">Цветы и растения (Lilled)</option> 
+<option value="linn">Город (Linn)</option> 
+<option value="linnud">Птицы (Linnud)</option> 
+<option value="loodus">Природа (Loodus)</option> 
+<option value="loomad">Животные (Loomad)</option> 
+<option value="loomad_lapsed">Животные и их детеныши (Loomad ja loomalapsed)</option> 
+<option value="majad">Типы домов (Majad)</option> 
+<option value="manguvaljak">Игровая площадка (Mänguväljak)</option> 
+<option value="moobel">Мебель (Mööbel)</option> 
+<option value="numbrid">Числительные (Numbrid)</option> 
+<option value="noud">Посуда и приборы (Nõud)</option> 
+<option value="pillid">Музыкальные инструменты (Pillid)</option> 
+<option value="putukad">Насекомые (Putukad)</option> 
+<option value="puud_poosad">Деревья и кустарники (Puud ja põõsad)</option> 
+<option value="puuviljad_marjad">Фрукты и ягоды (Puuviljad ja marjad)</option> 
+<option value="pahklid_seemned">Орехи и семена (Pähklid ja seemned)</option>
+<option value="riided_jalanoud">Одежда и обувь (Riided ja jalanõud)</option> 
+<option value="riietumine">Одевание / Фразы (Riietumine)</option> 
+<option value="saun">Баня (Saun)</option> 
+<option value="seened">Грибы (Seened)</option> 
+<option value="sport">Виды спорта (Sport)</option> 
+<option value="soidukid">Транспортные средства (Sõidukid)</option> 
+<option value="tervis">Здоровье и медицина (Tervis)</option> 
+<option value="toad">Комнаты (Toad)</option> 
+<option value="toiduvalmistamine">Кулинария / Глаголы (Toiduvalmistamine)</option> 
+<option value="toit_jook">Еда и напитки (Toit ja jook)</option> 
+<option value="tooriistad">Инструменты (Tööriistad)</option> 
+<option value="vannituba">Ванная комната (Vannituba)</option> 
+<option value="varvid">Цвета (Värvils)</option> 
+</select> 
+<label for="direction">Направление перевода:</label> 
+<select id="direction"> 
+<option value="est-ru">Эстонский ➔ Русский</option> 
+<option value="ru-est">Русский ➔ Эстонский</option> 
+</select> 
+<label for="game-mode">Режим тренировки:</label> 
+<select id="game-mode"> 
+<option value="write">Вписать слово самостоятельно</option>
+<option value="choice">Выбрать из вариантов (Тест)</option> 
+</select> 
+<label for="word-count">Количество слов:</label> 
+<select id="word-count"> 
+<option value="10">10 слов</option> 
+<option value="20">20 слов</option>
+<option value="50">50 слов</option> 
+<option value="infinite">Бесконечно (Пока не кончатся)</option> 
+</select> 
+<button onclick="startGame()">Начать тренировку</button> 
+</div> 
+<!-- Экран тренировки --> 
+<div id="game-screen" class="hidden"> 
+<h1 id="word-to-translate">Слово</h1> 
+<div id="write-block"> 
+<input type="text" id="user-input" placeholder="Введите перевод" browser-autocomplete="off" autocomplete="off" onkeypress="handleKeyPress(event)"> 
+<button onclick="checkAnswer()">Проверить</button> 
+</div> 
+<div id="choice-block" class="options-container hidden"></div> 
+<div id="feedback" class="feedback"></div> 
+<div class="stats"> 
+<span id="score-display">Правильно: 0 / 0</span> 
+<span id="progress-display">Слово: 1</span> 
+</div> 
+<button onclick="resetGame()" style="background-color: #757575; margin-top: 20px; padding: 8px;">В меню</button> 
+</div> 
+</div> 
+
+<script> 
+const database = {
+    elukutsed: [
+        { est: "ajakirjanik", ru: "журналист" }, { est: "apteeker", ru: "аптекарь" }, { est: "arhitekt", ru: "архитектор" }, { est: "arst", ru: "врач" }, { est: "autojuht", ru: "водитель" }, { est: "baleriin", ru: "балерина" }, { est: "bussijuht", ru: "водитель автобуса" }, { est: "dirigent", ru: "дирижер" }, { est: "ehitaja", ru: "строитель" }, { est: "elektrik", ru: "электрик" }, { est: "ettekandja", ru: "официантка" }, { est: "fotograaf", ru: "фотограф" }, { est: "giid", ru: "гид" }, { est: "hambaarst", ru: "стоматолог" }, { est: "jahimees", ru: "охотник" }, { est: "jalgpallur", ru: "футболист" }, { est: "juuksur", ru: "парикмахер" }, { est: "kalur", ru: "рыбак" }, { est: "kellassepp", ru: "часовщик" }, { est: "kelner", ru: "официант" }, { est: "kingsepp", ru: "обувщик" }, { est: "kirjanik", ru: "писатель" }, { est: "kirurg", ru: "хирург" }, { est: "kokk", ru: "повар" }, { est: "kondiiter", ru: "кондитер" }, { est: "koristaja", ru: "уборщик" }, { est: "korvpallur", ru: "баскетболист" }, { est: "kullassepp", ru: "ювелир" }, { est: "kuller", ru: "курьер" }, { est: "kunstnik", ru: "художник" }, { est: "laulja", ru: "певец" }, { est: "loomaarst", ru: "ветеринар" }, { est: "lukksepp", ru: "слесарь" }, { est: "luuletaja", ru: "поэт" }, { est: "maakler", ru: "мааклер" }, { est: "maaler", ru: "маляр" }, { est: "massöör", ru: "массажист" }, { est: "meremees", ru: "моряк" }, { est: "modell", ru: "модель" }, { est: "muusik", ru: "музыкант" }, { est: "müüja", ru: "продавец" }, { est: "näitleja", ru: "актер" }, { est: "pagar", ru: "пекарь" }, { est: "politseinik", ru: "полицейский" }, { est: "programmeerija", ru: "программист" }, { est: "reporter", ru: "репортер" }, { est: "rätsep", ru: "портной" }, { est: "skulptor", ru: "скульптор" }, { est: "sõdur", ru: "солдат" }, { est: "taksojuht", ru: "таксист" }, { est: "talunik", ru: "фермер" }, { est: "tolliametnik", ru: "таможенник" }, { est: "treener", ru: "тренер" }, { est: "tuletõrjuja", ru: "пожарный" }, { est: "õmbleja", ru: "швея" }, { est: "õpetaja", ru: "учитель" }
+    ],
+    aastaajad: [
+        { est: "kevad", ru: "весна" }, { est: "suvi", ru: "лето" }, { est: "sügis", ru: "осень" }, { est: "talv", ru: "зима" }
+    ],
+    emotsioonid: [
+        { est: "rõõmus", ru: "радостный" }, { est: "armunud", ru: "влюбленный" }, { est: "üllatunud", ru: "удивленный" }, { est: "uhke", ru: "гордый" }, { est: "kurb", ru: "грустный" }, { est: "vihane", ru: "сердитый" }, { est: "kade", ru: "завистливый" }, { est: "väsinud", ru: "уставший" }, { est: "arg", ru: "трусливый" }, { est: "haige", ru: "больной" }, { est: "janune", ru: "жаждущий" }, { est: "näljane", ru: "голодный" }, { est: "naeratama", ru: "улыбаться" }, { est: "naerma", ru: "смеяться" }, { est: "nutma", ru: "плакать" }, { est: "karjuma", ru: "кричать" }
+    ],
+    esik: [
+        { est: "kapp", ru: "шкаф" }, { est: "nagi", ru: "вешалка" }, { est: "riidepuu", ru: "плечики / вешалка для одежды" }, { est: "peegel", ru: "зеркало" }, { est: "kummut", ru: "комод" }, { est: "kell", ru: "часы" }, { est: "käekott", ru: "сумка" }, { est: "seljakott", ru: "рюкзак" }, { est: "võtmed", ru: "ключи" }, { est: "vihmari", ru: "зонтик" }, { est: "kingalusikas", ru: "рожок для обуви" }, { est: "matt", ru: "коврик" }
+    ],
+    vaba_aeg: [
+        { est: "lugema", ru: "читать" }, { est: "televiisorit vaatama", ru: "смотреть телевизор" }, { est: "laulma", ru: "петь" }, { est: "muusikat kuulama", ru: "слушать музыку" }, { est: "kitarri mängima", ru: "играть на гитаре" }, { est: "tantsima", ru: "танцевать" }, { est: "joonistama", ru: "рисовать" }, { est: "maalima", ru: "рисовать красками / малевать" }, { est: "filmima", ru: "снимать фильм" }, { est: "pildistama", ru: "фотографировать" }, { est: "kabet mängima", ru: "играть в шашки" }, { est: "malet mängima", ru: "играть в шахматы" }, { est: "kaarte mängima", ru: "играть в карты" }, { est: "kalal käima", ru: "ходить на рыбалку" }, { est: "seenel käima", ru: "ходить за грибами" }, { est: "marjul käima", ru: "ходить за ягодами" }, { est: "kuduma", ru: "вязать" }, { est: "tikkima", ru: "вышивать" }, { est: "heegeldama", ru: "вязать крючком" }, { est: "õmblema", ru: "шить" }, { est: "kinos käima", ru: "ходить в кино" }, { est: "teatris käima", ru: "ходить в театр" }, { est: "kohvikus käima", ru: "ходить в кафе" }
+    ],
+    hooned: [
+        { est: "bussijaam", ru: "автовокзал" }, { est: "rongijaam", ru: "ж/д вокзал" }, { est: "lennujaam", ru: "аэропорт" }, { est: "metroo", ru: "метро" }, { est: "pood", ru: "магазин" }, { est: "pank", ru: "банк" }, { est: "postkontor", ru: "почта" }, { est: "haigla", ru: "больница" }, { est: "hotell", ru: "отель" }, { est: "raamatukogu", ru: "библиотека" }, { est: "kool", ru: "школа" }, { est: "lasteaed", ru: "детский сад" }, { est: "muuseum", ru: "музей" }, { est: "söökla", ru: "столовая" }, { est: "kohvik", ru: "кафе" }, { est: "turg", ru: "рынок" }, { est: "parkla", ru: "парковка" }, { est: "bensiinijaam", ru: "заправка" }, { est: "autopesula", ru: "автомойка" }, { est: "kirik", ru: "церковь" }, { est: "klooster", ru: "монастырь" }, { est: "mošee", ru: "мечеть" }, { est: "surnuaed", ru: "кладбище" }, { est: "linnus", ru: "крепость" }, { est: "loss", ru: "замок" }, { est: "mõis", ru: "мыза / усадьба" }, { est: "kämping", ru: "кемпинг" }, { est: "sadam", ru: "порт" }, { est: "tehas", ru: "завод" }, { est: "spaa", ru: "спа" }, { est: "liuväli", ru: "каток" }, { est: "lõbustuspark", ru: "парк аттракционов" }
+    ],
+    ilm: [
+        { est: "päike", ru: "солнце" }, { est: "tuul", ru: "ветер" }, { est: "pilv", ru: "облако" }, { est: "vihmapilv", ru: "туча" }, { est: "vihm", ru: "дождь" }, { est: "väljas sajab vihma", ru: "на улице идет дождь" }, { est: "lörts", ru: "слякоть / мокрый снег" }, { est: "rahe", ru: "град" }, { est: "välk", ru: "молния" }, { est: "äike", ru: "гроза" }, { est: "vikerkaar", ru: "радуга" }, { est: "lumi", ru: "снег" }, { est: "tuisk", ru: "метель" }
+    ],
+    kaassõnad: [
+        { est: "peale / peal / pealt", ru: "на (куда / где / откуда)" }, { est: "alla / all / alt", ru: "под (куда / где / откуда)" }, { est: "ette / ees / eest", ru: "перед (куда / где / откуда)" }, { est: "taha / taga / tagant", ru: "за (куда / где / откуда)" }, { est: "juurde / juures / juurest", ru: "к / у / от (куда / где / откуда)" }, { est: "kõrvale / kõrval / kõrvalt", ru: "около / рядом (куда / где / откуда)" }, { est: "äärde / ääres / äärest", ru: "у края / к краю (куда / где / откуда)" }, { est: "keskele / keskel / keskelt", ru: "в середину / посередине" }, { est: "sisse / sees / seest", ru: "в / внутри / изнутри" }, { est: "välja / väljas / väljast", ru: "из / снаружи / извне" }, { est: "kohale / kohal / kohalt", ru: "над / выше (куда / где / откуда)" }, { est: "läbi", ru: "через / сквозь" }, { est: "üle", ru: "через / над" }, { est: "kaudu", ru: "через / посредством" }
+    ],
+    kalad: [
+        { est: "ahven", ru: "окунь" }, { est: "koha", ru: "судак" }, { est: "latikas", ru: "лещ" }, { est: "lest", ru: "камбала" }, { est: "haug", ru: "щука" }, { est: "heeringas", ru: "сельдь" }, { est: "kilu", ru: "килька" }, { est: "tursk", ru: "треска" }, { est: "forell", ru: "форель" }, { est: "lõhe", ru: "лосось" }, { est: "angerjas", ru: "угорь" }, { est: "silm", ru: "минога" }, { est: "tuunikala", ru: "тунец" }, { est: "hai", ru: "акула" }
+    ],
+    klassiruum: [
+        { est: "laud", ru: "стол" }, { est: "tool", ru: "стул" }, { est: "arvuti", ru: "компьютер" }, { est: "tahvel", ru: "доска" }, { est: "svamm", ru: "губка" }, { est: "kriit", ru: "мел" }, { est: "projektor", ru: "проектор" }, { est: "ekraan", ru: "экран" }, { est: "kell", ru: "часы" }
+    ],
+    kodu_elu: [
+        { est: "ärkama", ru: "просыпаться" }, { est: "üles tõusma", ru: "вставать" }, { est: "pesema", ru: "мыть / стирать" }, { est: "hambaid pesema", ru: "чистить зубы" }, { est: "habet ajama", ru: "бриться" }, { est: "juukseid kuivatama", ru: "сушить волосы" }, { est: "juukseid kammima", ru: "причесывать волосы" }, { est: "meikima", ru: "краситься / делать макияж" }, { est: "sööma", ru: "есть" }, { est: "toitma", ru: "кормить" }, { est: "jooma", ru: "пить" }, { est: "nõusid pesema", ru: "мыть посуду" }, { est: "lilli kastma", ru: "поливать цветы" }, { est: "tolmu imema", ru: "пылесосить" }, { est: "pühkima", ru: "подметать / вытирать" }, { est: "puhastama", ru: "чистить" }, { est: "pesu pesema", ru: "стирать белье" }, { est: "triikima", ru: "гладить" }, { est: "ostma", ru: "покупать" }, { est: "tellima", ru: "заказывать" }, { est: "maksma", ru: "платить" }
+    ],
+    kodumasinad: [
+        { est: "külmkapp", ru: "холодильник" }, { est: "pliit", ru: "плита" }, { est: "mikrolaineahi", ru: "микроволновка" }, { est: "veekeetja", ru: "чайник" }, { est: "kohvimasin", ru: "кофемашина" }, { est: "kohvikeetja", ru: "кофеварка" }, { est: "röster", ru: "тостер" }, { est: "mikser", ru: "миксер" }, { est: "köögikombain", ru: "кухонный комбайн" }, { est: "blender", ru: "блендер" }, { est: "nõudepesumasin", ru: "посудомойка" }, { est: "pesumasin", ru: "стиральная машина" }, { est: "tolmuimeja", ru: "пылесос" }, { est: "õmblusmasin", ru: "швейная машина" }, { est: "triikraud", ru: "утюг" }, { est: "föön", ru: "фен" }, { est: "pardel", ru: "бритва" }, { est: "telekas", ru: "телевизор" }, { est: "raadio", ru: "радио" }, { est: "kõlar", ru: "колонка" }, { est: "printer", ru: "принтер" }, { est: "skanner", ru: "сканер" }, { est: "mobiiltelefon", ru: "мобильный телефон" }, { est: "tahvelarvuti", ru: "планшет" }, { est: "videokaamera", ru: "видеокамера" }, { est: "fotoaparaat", ru: "фотоаппарат" }, { est: "kalkulaator", ru: "калькулятор" }
+    ],
+    kool_kontor: [
+        { est: "pastakas", ru: "ручка" }, { est: "pliiats", ru: "карандаш" }, { est: "värvipliiats", ru: "цветной карандаш" }, { est: "vildikas", ru: "фломастер" }, { est: "marker", ru: "маркер" }, { est: "pintsel", ru: "кисть" }, { est: "käärid", ru: "ножницы" }, { est: "liim", ru: "клей" }, { est: "joonlaud", ru: "линейка" }, { est: "mall", ru: "транспортир" }, { est: "sirkel", ru: "циркуль" }, { est: "kustukumm", ru: "ластик / стёрка" }, { est: "teritaja", ru: "точилка" }, { est: "pinal", ru: "пенал" }, { est: "kleeplint", ru: "скотч" }, { est: "knopka", ru: "кнопка" }, { est: "õpik", ru: "учебник" }, { est: "vihik", ru: "тетрадь" }, { est: "raamat", ru: "книга" }, { est: "paber", ru: "бумага" }, { est: "klammerdaja", ru: "степлер" }, { est: "kirjaklamber", ru: "скрепка" }, { est: "gloobus", ru: "глобус" }, { est: "sülearvuti", ru: "ноутбук" }, { est: "kalender", ru: "календарь" }, { est: "maakaart", ru: "карта" }, { est: "ümbrik", ru: "конверт" }, { est: "patareid", ru: "батарейки" }, { est: "patareid said tühjaks", ru: "батарейки сели" }, { est: "lugema", ru: "читать" }, { est: "kirjutama", ru: "писать" }, { est: "mõtlema", ru: "думать" }, { est: "näitama", ru: "показывать" }, { est: "õpetama", ru: "учить / обучать" }, { est: "küsima", ru: "спрашивать" }, { est: "vastama", ru: "отвечать" }, { est: "arvutama", ru: "считать" }, { est: "lõikama", ru: "резать" }, { est: "rebima", ru: "рвать" }, { est: "liimima", ru: "клеить" }, { est: "voolima", ru: "лепить" }, { est: "printima", ru: "печатать" }, { est: "skaneerima", ru: "сканировать" }
+    ],
+    kujundid: [
+        { est: "ring", ru: "круг" }, { est: "ruut", ru: "квадрат" }, { est: "kolmnurk", ru: "треугольник" }, { est: "ovaal", ru: "овал" }, { est: "romb", ru: "ромб" }, { est: "trapets", ru: "трапеция" }, { est: "ristkülik", ru: "прямоугольник" }, { est: "rööpkülik", ru: "параллелограмм" }
+    ],
+    koogiviljad: [
+        { est: "kartul", ru: "картофель" }, { est: "porgand", ru: "морковь" }, { est: "kapsas", ru: "капуста" }, { est: "lillkapsas", ru: "цветная капуста" }, { est: "brokoli", ru: "брокколи" }, { est: "peet", ru: "свекла" }, { est: "kaalikas", ru: "брюква" }, { est: "redis", ru: "редис" }, { est: "kõrvits", ru: "тыква" }, { est: "kurk", ru: "огурец" }, { est: "tomat", ru: "помидор" }, { est: "paprika", ru: "перец" }, { est: "hernes", ru: "горох" }, { est: "uba", ru: "боб" }, { est: "sibul", ru: "лук" }, { est: "küüslauk", ru: "чеснок" }, { est: "porrulauk", ru: "лук-порей" }, { est: "karulauk", ru: "черемша" }, { est: "petersell", ru: "петрушка" }, { est: "till", ru: "укроп" }, { est: "spinat", ru: "шпинат" }, { est: "mädarõigas", ru: "хрен" }, { est: "rabarber", ru: "ревень" }, { est: "oliivid", ru: "оливки" }, { est: "mais", ru: "кукуруза" }
+    ],
+    kook: [
+        { est: "kubu", ru: "вытяжка" }, { est: "kraanikauss", ru: "раковина" }, { est: "pott", ru: "кастрюля" }, { est: "pann", ru: "сковорода" }, { est: "kann", ru: "кувшин / чайник" }, { est: "suhkrutoos", ru: "сахарница" }, { est: "tass", ru: "чашка" }, { est: "klaas", ru: "стакан" }, { est: "kauss", ru: "миска / чаша" }, { est: "purk", ru: "банка" }, { est: "kahvel", ru: "вилка" }, { est: "lusikas", ru: "ложка" }, { est: "nuga", ru: "нож" }, { est: "lõikelaud", ru: "разделочная доска" }, { est: "vaagen", ru: "блюдо" }, { est: "pannilabidas", ru: "лопатка" }, { est: "kulp", ru: "половник" }, { est: "vispel", ru: "венчик" }, { est: "sõel", ru: "сито" }, { est: "nõudepesuvahend", ru: "средство для мытья посуды" }, { est: "lapp", ru: "тряпка" }, { est: "rätik", ru: "полотенце" }
+    ],
+    lastetuba: [
+        { est: "voodi", ru: "кровать" }, { est: "laualamp", ru: "настольная лампа" }, { est: "raamaturiiul", ru: "книжная полка" }, { est: "raamat", ru: "книга" }, { est: "nukk", ru: "кукла" }, { est: "kaisukaru", ru: "плюшевый мишка" }, { est: "poni", ru: "пони" }, { est: "klots", ru: "кубик" }, { est: "pall", ru: "мяч" }, { est: "nukumaja", ru: "кукольный домик" }, { est: "nukuvanker", ru: "кукольная коляска" }, { est: "lennuk", ru: "самолет" }, { est: "rong", ru: "поезд" }
+    ],
+    liiklus: [
+        { est: "jalakäija", ru: "пешеход" }, { est: "jalgrattur", ru: "велосипедист" }, { est: "mootorrattur", ru: "мотоциклист" }, { est: "kõnnitee", ru: "тротуар" }, { est: "sõidutee", ru: "проезжая часть" }, { est: "ülekäigurada", ru: "пешеходный переход" }, { est: "ristmik", ru: "перекресток" }, { est: "valgusfoor", ru: "светофор" }, { est: "bussipeatus", ru: "автобусная остановка" }
+    ],
+    liikumine: [
+        { est: "minema", ru: "идти" }, { est: "käima", ru: "ходить" }, { est: "tulema", ru: "приходить" }, { est: "istuma", ru: "сидеть" }, { est: "lamama", ru: "лежать" }, { est: "sõitma", ru: "ехать" }, { est: "ronima", ru: "лезть / карабкаться" }, { est: "roomama", ru: "ползать" }, { est: "lendama", ru: "летать" }, { est: "jooksma", ru: "бежать" }, { est: "hüppama", ru: "прыгать" }, { est: "ujuma", ru: "плыть / уплывать" }, { est: "maha minema", ru: "выходить (из транспорта)" }, { est: "peale minema", ru: "садиться (в транспорт)" }
+    ],
+    lilled: [
+        { est: "roos", ru: "роза" }, { est: "nelk", ru: "гвоздика" }, { est: "tulp", ru: "тюльпан" }, { est: "nartsiss", ru: "нарцисс" }, { est: "liilia", ru: "лилия" }, { est: "iiris", ru: "ирис" }, { est: "rukkilill", ru: "василек" }, { est: "karikakar", ru: "ромашка" }, { est: "kummel", ru: "ромашка аптечная" }, { est: "võilill", ru: "одуванчик" }, { est: "nurmenukk", ru: "первоцвет" }, { est: "maikelluke", ru: "ландыш" }, { est: "lumikelluke", ru: "подснежник" }, { est: "ülane", ru: "ветреница" }, { est: "sinilill", ru: "перелеска" }, { est: "võõrasema", ru: "анютины глазки" }, { est: "kannike", ru: "фиалка" }, { est: "krookus", ru: "крокус" }, { est: "kullerkupp", ru: "купальница" }, { est: "päevalill", ru: "подсолнух" }, { est: "hundinui", ru: "рогоз" }, { est: "kõrkjas", ru: "камыш" }, { est: "pilliroog", ru: "тростник" }, { est: "vesiroos", ru: "кувшинка белая" }, { est: "vesikupp", ru: "кубышка желтая" }, { est: "sõnajalg", ru: "папоротник" }, { est: "kaktus", ru: "кактус" }
+    ],
+    linn: [
+        { est: "rongijaam", ru: "ж/д вокзал" }, { est: "bussijaam", ru: "автовокзал" }, { est: "kirik", ru: "церковь" }, { est: "hotell", ru: "отель" }, { est: "raamatukogu", ru: "библиотека" }, { est: "postkontor", ru: "почта" }, { est: "pank", ru: "банк" }, { est: "pood", ru: "магазин" }, { est: "purskkaev", ru: "фонтан" }
+    ],
+    linnud: [
+        { est: "kana", ru: "курица" }, { est: "kukk", ru: "петух" }, { est: "tibu", ru: "цыпленок" }, { est: "kalkun", ru: "индейка" }, { est: "hani", ru: "гусь" }, { est: "luik", ru: "лебедь" }, { est: "part", ru: "утка" }, { est: "kajakas", ru: "чайка" }, { est: "kurg", ru: "аист / журавль" }, { est: "tihane", ru: "синица" }, { est: "varblane", ru: "воробей" }, { est: "pääsuke", ru: "ласточка" }, { est: "leevike", ru: "снегирь" }, { est: "ööbik", ru: "соловей" }, { est: "kägu", ru: "кукушка" }, { est: "lõoke", ru: "жаворонок" }, { est: "kuldnokk", ru: "скворец" }, { est: "tuvi", ru: "голубь" }, { est: "vares", ru: "ворона" }, { est: "harakas", ru: "сорока" }, { est: "kotkas", ru: "орел" }, { est: "öökull", ru: "сова" }, { est: "rähn", ru: "дятел" }, { est: "jaanalind", ru: "страус" }, { est: "paabulind", ru: "павлин" }, { est: "papagoi", ru: "попугай" }, { est: "flamingo", ru: "фламинго" }, { est: "pelikan", ru: "пеликан" }, { est: "pingviin", ru: "пингвин" }
+    ],
+    loodus: [
+        { est: "mets", ru: "лес" }, { est: "mägi", ru: "гора" }, { est: "meri", ru: "море" }, { est: "ookean", ru: "океан" }, { est: "jõgi", ru: "река" }, { est: "oja", ru: "ручей" }, { est: "järv", ru: "озеро" }, { est: "tiik", ru: "пруд" }, { est: "raba", ru: "верховое болото" }, { est: "soo", ru: "болото" }, { est: "põld", ru: "поле" }, { est: "rand", ru: "пляж" }, { est: "park", ru: "парк" }, { est: "kõrb", ru: "пустыня" }, { est: "päike", ru: "солнце" }, { est: "kuu", ru: "луна" }, { est: "tähed", ru: "звезды" }
+    ],
+    loomad: [
+        { est: "kass", ru: "кошка" }, { est: "koer", ru: "собака" }, { est: "hiir", ru: "мышь" }, { est: "hamster", ru: "хомяк" }, { est: "merisiga", ru: "морская свинка" }, { est: "rott", ru: "крыса" }, { est: "hobune", ru: "лошадь" }, { est: "poni", ru: "пони" }, { est: "eesel", ru: "осел" }, { est: "lehm", ru: "корова" }, { est: "siga", ru: "свинья" }, { est: "lammas", ru: "овца" }, { est: "kits", ru: "коза" }, { est: "küülik", ru: "кролик" }, { est: "laama", ru: "лама" }, { est: "alpaka", ru: "альпака" }, { est: "põder", ru: "лось" }, { est: "hirv", ru: "олень" }, { est: "metskits", ru: "косуля" }, { est: "karu", ru: "медведь" }, { est: "hunt", ru: "волк" }, { est: "rebane", ru: "лиса" }, { est: "ilves", ru: "рысь" }, { est: "metssiga", ru: "кабан" }, { est: "jänes", ru: "заяц" }, { est: "orav", ru: "белка" }, { est: "mäger", ru: "барсук" }, { est: "kobras", ru: "бобр" }, { est: "siil", ru: "ёж" }, { est: "mutt", ru: "крот" }, { est: "konn", ru: "лягушка" }, { est: "kärnkonn", ru: "жаба" }, { est: "tigu", ru: "улитка" }, { est: "vihmauss", ru: "дождевой червь" }, { est: "nastik", ru: "уж" }, { est: "rästik", ru: "гадюка" }, { est: "elevant", ru: "слон" }, { est: "kaelkirjak", ru: "жираф" }, { est: "sebra", ru: "зебра" }, { est: "kaamel", ru: "верблюд" }, { est: "känguru", ru: "кенгуру" }, { est: "ninasarvik", ru: "носорог" }, { est: "jõehobu", ru: "бегемот" }, { est: "lõvi", ru: "лев" }, { est: "tiiger", ru: "тигр" }, { est: "leopard", ru: "леопард" }, { est: "gepard", ru: "гепард" }, { est: "antiloop", ru: "антилопа" }, { est: "ahv", ru: "обезьяна" }, { est: "gorilla", ru: "горилла" }, { est: "krokodill", ru: "крокодил" }, { est: "kilpkonn", ru: "черепаха" }, { est: "madu", ru: "змея" }, { est: "delfiin", ru: "дельфин" }, { est: "vaal", ru: "кит" }, { est: "jääkaru", ru: "белый медведь" }, { est: "hüljes", ru: "тюлень" }
+    ],
+    loomad_lapsed: [
+        { est: "kass ja kassipoeg", ru: "кошка и котенок" }, { est: "kassipoeg", ru: "котенок" }, { est: "koer ja kutsikas", ru: "собака и щенок" }, { est: "kutsikas", ru: "щенок" }, { est: "hani ja hanepoeg", ru: "гусь и гусенок" }, { est: "hanepoeg", ru: "гусенок" }, { est: "hobune ja varss", ru: "лошадь и жеребенок" }, { est: "varss", ru: "жеребенок" }, { est: "pull", ru: "бык" }, { est: "vasikas", ru: "теленок" }, { est: "oinas", ru: "баран" }, { est: "tall", ru: "ягненок" }, { est: "sokk", ru: "козел" }, { est: "siga ja põrsas", ru: "свинья и поросенок" }, { est: "põrsas", ru: "поросенок" }
+    ],
+    majad: [
+        { est: "eramaja", ru: "частный дом" }, { est: "paarismaja", ru: "двухсемейный дом" }, { est: "ridaelamu", ru: "таунхаус" }, { est: "kortermaja", ru: "многоквартирный дом" }, { est: "suvila", ru: "дача" }, { est: "talu", ru: "хутор" }
+    ],
+    manguvaljak: [
+        { est: "kiik", ru: "качели" }, { est: "liumägi", ru: "горка" }, { est: "redel", ru: "лестница" }, { est: "ronimisvõrk", ru: "сетка для лазания" }, { est: "liivakast", ru: "песочница" }, { est: "ämber", ru: "ведро" }, { est: "kühvel", ru: "совок" }, { est: "reha", ru: "грабли" }, { est: "liivavorm", ru: "формочка" }, { est: "pall", ru: "мяч" }
+    ],
+    moobel: [
+        { est: "voodi", ru: "кровать" }, { est: "diivan", ru: "диван" }, { est: "kapp", ru: "шкаф" }, { est: "riiul", ru: "полка" }, { est: "laud", ru: "стол" }, { est: "kirjutuslaud", ru: "письменный стол" }, { est: "tool", ru: "стул" }, { est: "tugitool", ru: "кресло" }, { est: "kummut", ru: "комод" }, { est: "peegel", ru: "зеркало" }, { est: "laelamp", ru: "люстра / потолочная лампа" }, { est: "laualamp", ru: "настольная лампа" }, { est: "põrandalamp", ru: "торшер / напольная лампа" }
+    ],
+    numbrid: [
+        { est: "üks", ru: "один" }, { est: "kaks", ru: "два" }, { est: "kolm", ru: "три" }, { est: "neli", ru: "четыре" }, { est: "viis", ru: "пять" }, { est: "kuus", ru: "шесть" }, { est: "seitse", ru: "семь" }, { est: "kaheksa", ru: "восемь" }, { est: "üheksa", ru: "девять" }, { est: "kümme", ru: "десять" }
+    ],
+    noud: [
+        { est: "kahvel", ru: "вилка" }, { est: "nuga", ru: "нож" }, { est: "lusikas", ru: "ложка" }, { est: "kulp", ru: "половник" }, { est: "taldrik", ru: "тарелка" }, { est: "kauss", ru: "миска" }, { est: "klaas", ru: "стакан" }, { est: "pokaal", ru: "бокал" }, { est: "kruus", ru: "кружка" }, { est: "tass", ru: "чашка" }, { est: "kann", ru: "кувшин" }, { est: "teekann", ru: "заварочный чайник" }, { est: "presskann", ru: "френч-пресс" }, { est: "pott", ru: "кастрюля" }, { est: "pann", ru: "сковорода" }, { est: "riiv", ru: "терка" }, { est: "sõel", ru: "сито" }, { est: "pudel", ru: "бутылка" }, { est: "purk", ru: "банка" }, { est: "soolatoos", ru: "солонка" }, { est: "pipratoos", ru: "перечница" }, { est: "suhkrutoos", ru: "сахарница" }, { est: "vaagen", ru: "блюдо" }, { est: "kandik", ru: "поднос" }, { est: "lõikelaud", ru: "разделочная доска" }, { est: "tainarull", ru: "скалка" }, { est: "pudeliavaja", ru: "открывалка для бутылок" }, { est: "korgitser", ru: "штопор" }, { est: "konserviavaja", ru: "консервный нож" }, { est: "pannilabidas", ru: "лопатка" }, { est: "vispel", ru: "венчик" }, { est: "kartulikoorimisnuga", ru: "нож для чистки картофеля" }
+    ],
+    pillid: [
+        { est: "trumm", ru: "барабан" }, { est: "kitarr", ru: "гитара" }, { est: "viiul", ru: "скрипка" }, { est: "kannel", ru: "каннель" }, { est: "saksofon", ru: "саксофон" }, { est: "flööt", ru: "флейта" }, { est: "klaver", ru: "пианино / фортепиано" }, { est: "orel", ru: "орган" }, { est: "akordion", ru: "аккордеон" }
+    ],
+    putukad: [
+        { est: "kärbes", ru: "муха" }, { est: "sääsk", ru: "комар" }, { est: "kiil", ru: "стрекоза" }, { est: "parm", ru: "слепень" }, { est: "herilane", ru: "оса" }, { est: "mesilane", ru: "пчела" }, { est: "liblikas", ru: "бабочка" }, { est: "lepatriinu", ru: "божья коровка" }, { est: "mardikas", ru: "жук" }, { est: "sipelgas", ru: "муравей" }, { est: "rohutirts", ru: "кузнечик" }, { est: "prussakas", ru: "таракан" }, { est: "ämblik", ru: "паук" }, { est: "vapsik", ru: "шершень" }, { est: "kimalane", ru: "шмель" }, { est: "vaablane", ru: "пилильщик" }, { est: "lutikas", ru: "клоп" }, { est: "täi", ru: "вошь" }, { est: "kirp", ru: "блоха" }, { est: "puuk", ru: "клещ" }, { est: "lest", ru: "клещ (пылевой)" }, { est: "sajajalgne", ru: "сороконожка" }
+    ],
+    puud_poosad: [
+        { est: "õunapuu", ru: "яблоня" }, { est: "pirnipuu", ru: "груша (дерево)" }, { est: "ploomipuu", ru: "слива (дерево)" }, { est: "kirsipuu", ru: "вишня (дерево)" }, { est: "kask", ru: "береза" }, { est: "kastan", ru: "каштан" }, { est: "lepp", ru: "ольха" }, { est: "haab", ru: "осина" }, { est: "tamm", ru: "дуб" }, { est: "vaher", ru: "клен" }, { est: "sarapuu", ru: "лещина" }, { est: "pärn", ru: "липа" }, { est: "pihlakas", ru: "рябина" }, { est: "toomingas", ru: "черемуха" }, { est: "sirel", ru: "сирень" }, { est: "mänd", ru: "сосна" }, { est: "kadakas", ru: "можжевельник" }, { est: "kuusk", ru: "ель" }, { est: "palm", ru: "пальма" }
+    ],
+    puuviljad_marjad: [
+        { est: "õun", ru: "яблоко" }, { est: "pirn", ru: "груша" }, { est: "banaan", ru: "банан" }, { est: "viinamarjad", ru: "виноград" }, { est: "sidrun", ru: "лимон" }, { est: "apelsin", ru: "апельсин" }, { est: "mandariin", ru: "мандарин" }, { est: "greip", ru: "грейпфрут" }, { est: "laim", ru: "лайм" }, { est: "arbuus", ru: "арбуз" }, { est: "melon", ru: "дыня" }, { est: "ananass", ru: "ананас" }, { est: "kiivi", ru: "киви" }, { est: "granaatõun", ru: "гранат" }, { est: "kirss", ru: "вишня" }, { est: "murel", ru: "черешня" }, { est: "ploom", ru: "слива" }, { est: "virsik", ru: "персик" }, { est: "aprikoos", ru: "абрикос" }, { est: "maasikas", ru: "клубника" }, { est: "metsmaasikas", ru: "земляника" }, { est: "vaarikas", ru: "малина" }, { est: "tikker", ru: "крыжовник" }, { est: "punane sõstar", ru: "красная смородина" }, { est: "must sõstar", ru: "черная смородина" }, { est: "mustikas", ru: "черника" }, { est: "jõhvikas", ru: "клюква" }, { est: "pohl", ru: "брусника" }, { est: "murakas", ru: "морошка" }, { est: "põldmari", ru: "ежевика" }, { est: "hurmaa", ru: "хурма" }, { est: "avokaado", ru: "авокадо" }
+    ],
+    pahklid_seemned: [
+        { est: "mandel", ru: "миндаль" }, { est: "kreeka pähkel", ru: "грецкий орех" }, { est: "sarapuupähkel", ru: "фундук" }, { est: "maapähkel", ru: "арахис" }, { est: "pekanipähkel", ru: "пекан" }, { est: "india pähkel", ru: "кешью" }, { est: "pistaatsiapähkel", ru: "фисташка" }, { est: "kookos", ru: "кокос" }, { est: "päevalilleseemned", ru: "семена подсолнуха" }, { est: "kõrvitsaseemned", ru: "тыквенные семечки" }
+    ],
+    riided_jalanoud: [
+        { est: "riided", ru: "одежда" }, { est: "särk", ru: "рубашка" }, { est: "pluus", ru: "блузка" }, { est: "t-särk", ru: "футболка" }, { est: "alussärk", ru: "майка" }, { est: "kleit", ru: "платье" }, { est: "seelik", ru: "юбка" }, { est: "püksid", ru: "брюки" }, { est: "teksad", ru: "джинсы" }, { est: "kampsun", ru: "кофта / свитер" }, { est: "džempeer", ru: "джемпер" }, { est: "sviiter", ru: "свитер" }, { est: "pusa", ru: "толстовка" }, { est: "jakk", ru: "куртка / жакет" }, { est: "pintsak", ru: "пиджак" }, { est: "ülikond", ru: "костюм (мужской)" }, { est: "vest", ru: "жилет" }, { est: "öösärk", ru: "ночная рубашка" }, { est: "pidžaama", ru: "пижама" }, { est: "hommikumantel", ru: "халат" }, { est: "aluspüksid", ru: "трусы" }, { est: "rinnahoidja", ru: "бюстгальтер" }, { est: "trikoo", ru: "купальник (слитный)" }, { est: "bikiinid", ru: "бикини" }, { est: "ujumispüksid", ru: "плавки" }, { est: "dressid", ru: "спортивный костюм" }, { est: "kostüüm", ru: "костюм (женский)" }, { est: "mantel", ru: "пальто" }, { est: "jope", ru: "куртка" }, { est: "lips", ru: "галстук" }, { est: "rätik", ru: "платок" }, { est: "sall", ru: "шарф" }, { est: "müts", ru: "шапка" }, { est: "kübar", ru: "шляпа (женская)" }, { est: "kaabu", ru: "шляпа (мужская)" }, { est: "nokamüts", ru: "кепка / бейсболка" }, { est: "kindad", ru: "перчатки / варежки" }, { est: "sokid", ru: "носки" }, { est: "põlvikud", ru: "гольфы" }, { est: "sukad", ru: "чулки" }, { est: "sukkpüksid", ru: "колготки" }, { est: "vöö", ru: "пояс" }, { est: "rihm", ru: "ремень" }, { est: "põll", ru: "фартук" }, { est: "jalanõud", ru: "обувь" }, { est: "kingad", ru: "туфли" }, { est: "sandaalid", ru: "сандалии" }, { est: "saapad", ru: "сапоги" }, { est: "tossud", ru: "кроссовки" }, { est: "tennised", ru: "теннисные кеды" }, { est: "ketsid", ru: "кеды" }, { est: "kummikud", ru: "резиновые сапоги" }, { est: "sussid", ru: "тапочки" }, { est: "plätud", ru: "шлепанцы" }
+    ],
+    riietumine: [
+        { est: "pähe / peas / peast", ru: "на голову / на голове / с головы" }, { est: "panen mütsi pähe", ru: "надеваю шапку" }, { est: "müts on peas", ru: "шапка на голове" }, { est: "võtan mütsi peast", ru: "снимаю шапку" }, { est: "kaela / kaelas / kaelast", ru: "на шею / на шее / с шеи" }, { est: "panen salli kaela", ru: "надеваю шарф" }, { est: "sall on kaelas", ru: "шарф на шее" }, { est: "võtan salli kaelast ära", ru: "снимаю шарф" }, { est: "selga / seljas / seljast", ru: "на тело (надеть) / на теле (надето) / с тела (снять)" }, { est: "panen särgi selga", ru: "надеваю рубашку" }, { est: "särk on seljas", ru: "рубашка надета" }, { est: "võtan särgi seljast", ru: "снимаю рубашку" }, { est: "kätte / käes / käest", ru: "на руки / на руках / с рук" }, { est: "panen kindad kätte", ru: "надеваю перчатки" }, { est: "kindad on käes", ru: "перчатки на руках" }, { est: "võtan kindad käest", ru: "снимаю перчатки" }, { est: "panen püksid jalga", ru: "надеваю брюки" }, { est: "püksid on jalas", ru: "брюки надеты" }, { est: "võtan püksid jalast", ru: "снимаю брюки" }, { est: "panen saapad jalga", ru: "надеваю сапоги" }, { est: "saapad on jalas", ru: "сапоги на ногах" }, { est: "võtan saapad jalast ära", ru: "снимаю сапоги" }, { est: "ette / ees / eest", ru: "вперед / спереди / от" }, { est: "panen lipsu ette", ru: "надеваю галстук" }, { est: "lips on ees", ru: "галстук надет" }, { est: "võtan lipsu eest ära", ru: "снимаю галстук" }, { est: "kinni / lahti", ru: "закрыто (застегнуто) / открыто (расстегнуто)" }, { est: "panen nööbid kinni", ru: "застегиваю пуговицы" }, { est: "teen nööbid lahti", ru: "расстегиваю пуговицы" }, { est: "seon paelad kinni", ru: "завязываю шнурки" }, { est: "seon paelad lahti", ru: "развязываю шнурки" }, { est: "panen luku kinni", ru: "застегиваю молнию" }, { est: "teen luku lahti", ru: "расстегиваю молнию" }, { est: "panen trukid kinni", ru: "застегиваю кнопки" }, { est: "teen trukid lahti", ru: "расстегиваю кнопки" }, { est: "panen krõpsud kinni", ru: "застегиваю липучки" }, { est: "teen krõpsud lahti", ru: "расстегиваю липучки" }
+    ],
+    saun: [
+        { est: "saunalava", ru: "полок в бане" }, { est: "keris", ru: "каменка (печь)" }, { est: "viht", ru: "веник" }, { est: "kibu", ru: "шайка / ушат" }, { est: "kulp", ru: "черпак" }, { est: "termomeeter", ru: "термометр" }
+    ],
+    seened: [
+        { est: "kukeseen", ru: "лисичка" }, { est: "pilvik", ru: "сыроежка" }, { est: "puravik", ru: "боровик / подберезовик" }, { est: "riisikas", ru: "груздь / млечник" }, { est: "šampinjon", ru: "шампиньон" }, { est: "kärbseen", ru: "мухомор" }
+    ],
+    sport: [
+        { est: "jooksma", ru: "бегать" }, { est: "jalgrattaga sõitma", ru: "кататься на велосипеде" }, { est: "ujuma", ru: "плавать" }, { est: "jalgpalli mängima", ru: "играть в футбол" }, { est: "korvpalli mängima", ru: "играть в баскетбол" }, { est: "tennist mängima", ru: "играть в теннис" }, { est: "sulgpalli mängima", ru: "играть в бадминтон" }, { est: "võrkpalli mängima", ru: "играть в волейбол" }, { est: "suusatama", ru: "кататься на лыжах" }, { est: "uisutama", ru: "кататься на коньках" }, { est: "kelgutama", ru: "кататься на санках" }, { est: "ronima", ru: "лазать" }, { est: "ratsutama", ru: "скакать на лошади" }, { est: "golfi mängima", ru: "играть в гольф" }, { est: "võimlema", ru: "делать гимнастику" }, { est: "poks", ru: "бокс" }, { est: "tõstmine", ru: "тяжелая атлетика / поднятие веса" }, { est: "kõrgushüpe", ru: "прыжки в высоту" }, { est: "odavise", ru: "метание копья" }, { est: "karatee", ru: "каратэ" }, { est: "maadlus", ru: "борьба" }, { est: "sukelduma", ru: "нырять / погружаться" }, { est: "surfama", ru: "серфить" }, { est: "sup-lauaga sõitma", ru: "кататься на SUP-доске" }
+    ],
+    soidukid: [
+        { est: "auto", ru: "автомобиль" }, { est: "veoauto", ru: "грузовик" }, { est: "buss", ru: "автобус" }, { est: "tramm", ru: "трамвай" }, { est: "troll", ru: "троллейбус" }, { est: "takso", ru: "такси" }, { est: "rong", ru: "поезд" }, { est: "jalgratas", ru: "велосипед" }, { est: "tõukeratas", ru: "самокат" }, { est: "mootorratas", ru: "мотоцикл" }, { est: "mopeed", ru: "мопед" }, { est: "traktor", ru: "трактор" }, { est: "laev", ru: "корабль" }, { est: "praam", ru: "паром" }, { est: "jaht", ru: "яхта" }, { est: "kaater", ru: "катер" }, { est: "paat", ru: "лодка" }, { est: "lennuk", ru: "самолет" }, { est: "helikopter", ru: "вертолет" }
+    ],
+    tervis: [
+        { est: "kraadiklaas", ru: "градусник" }, { est: "tablett", ru: "таблетка" }, { est: "plaaster", ru: "пластырь" }, { est: "side", ru: "бинт" }, { est: "tampoon", ru: "тампон" }, { est: "hügieeniside", ru: "прокладка" }, { est: "pesukaitse", ru: "ежедневная прокладка" }, { est: "mähkmed", ru: "подгузники" }, { est: "kondoom", ru: "презерватив" }, { est: "pintsetid", ru: "пинцет" }, { est: "küünetangid", ru: "кусачки для ногтей" }, { est: "süstal", ru: "шприц" }, { est: "ninasprei", ru: "спрей для носа" }, { est: "silmatilgad", ru: "глазные капли" }, { est: "köha", ru: "кашель" }, { est: "nohu", ru: "насморк" }, { est: "palavik", ru: "температура / лихорадка" }, { est: "oksendama", ru: "тошнить / рвать" }, { est: "aevastama", ru: "чихать" }, { est: "süstima", ru: "делать укол" }
+    ],
+    toad: [
+        { est: "esik", ru: "прихожая" }, { est: "elutuba", ru: "гостиная" }, { est: "magamistuba", ru: "спальня" }, { est: "lastetuba", ru: "детская комната" }, { est: "köök", ru: "кухня" }, { est: "vannituba", ru: "ванная комната" }, { est: "saun", ru: "баня" }
+    ],
+    toiduvalmistamine: [
+        { est: "keema", ru: "кипеть" }, { est: "keetma", ru: "варить" }, { est: "praadima", ru: "жарить" }, { est: "küpsetama", ru: "печь / выпекать" }, { est: "grillima", ru: "грилевать / жарить на гриле" }, { est: "segama", ru: "смешивать / мешать" }, { est: "lõikama", ru: "резать" }, { est: "koorima", ru: "чистить (кожуру)" }, { est: "hakkima", ru: "шинковать / рубить" }, { est: "riivima", ru: "тереть на терке" }, { est: "määrima", ru: "намазывать" }, { est: "sulatama", ru: "плавить / растапливать" }, { est: "kloppima", ru: "взбивать" }, { est: "maitsma", ru: "пробовать на вкус" }, { est: "lauda katma", ru: "накрывать на стол" }
+    ],
+    toit_jook: [
+        { est: "leib", ru: "черный хлеб" }, { est: "sai", ru: "белый хлеб" }, { est: "sepik", ru: "сепик / серый хлеб" }, { est: "võileib", ru: "бутерброд" }, { est: "kohupiim", ru: "творог" }, { est: "kodujuust", ru: "зерненый творог" }, { est: "hapukoor", ru: "сметана" }, { est: "jogurt", ru: "йогурт" }, { est: "müsli", ru: "мюсли" }, { est: "puder", ru: "каша" }, { est: "muna", ru: "яйцо" }, { est: "omlett", ru: "омлет" }, { est: "juust", ru: "сыр" }, { est: "vorst", ru: "колбаса" }, { est: "sink", ru: "ветчина" }, { est: "viinerid", ru: "сосиски" }, { est: "kaerahelbed", ru: "овсяные хлопья" }, { est: "tatar", ru: "гречка" }, { est: "riis", ru: "рис" }, { est: "manna", ru: "манка" }, { est: "jahu", ru: "мука" }, { est: "makaronid", ru: "макароны" }, { est: "pasta", ru: "паста" }, { est: "pitsa", ru: "пицца" }, { est: "kartul", ru: "картошка" }, { est: "keedukartul", ru: "вареный картофель" }, { est: "praekartul", ru: "жареный картофель" }, { est: "ahjukartul", ru: "запеченный картофель" }, { est: "kartulipuder", ru: "картофельное пюре" }, { est: "salat", ru: "салат" }, { est: "hapukapsas", ru: "квашеная капуста" }, { est: "kaste", ru: "соус" }, { est: "kala", ru: "рыба" }, { est: "kana", ru: "курица" }, { est: "liha", ru: "мясо" }, { est: "hakkliha", ru: "фарш" }, { est: "kotlet", ru: "котлета" }, { est: "pihvid", ru: "бифштексы / стейки" }, { est: "lihapallid", ru: "фрикадельки / мясные шарики" }, { est: "šašlõkk", ru: "шашлык" }, { est: "kalapulgad", ru: "рыбные палочки" }, { est: "verivorst", ru: "кровяная колбаса" }, { est: "sült", ru: "холодец" }, { est: "supp", ru: "суп" }, { est: "frikadellisupp", ru: "суп с фрикадельками" }, { est: "borš", ru: "борщ" }, { est: "seljanka", ru: "солянка" }, { est: "pelmeenid", ru: "пельмени" }, { est: "pirukas", ru: "пирожок" }, { est: "quiche", ru: "киш / открытый пирог" }, { est: "suši", ru: "суши" }, { est: "friikartulid", ru: "картофель фри" }, { est: "hamburger", ru: "гамбургер" }, { est: "krõpsud", ru: "чипсы" }, { est: "popkorn", ru: "попкорн" }, { est: "sool", ru: "соль" }, { est: "pipar", ru: "перец" }, { est: "suhkur", ru: "сахар" }, { est: "või", ru: "сливочное масло" }, { est: "margariin", ru: "маргарин" }, { est: "õli", ru: "масло (растительное)" }, { est: "majonees", ru: "майонез" }, { est: "ketšup", ru: "кетчуп" }, { est: "sinep", ru: "горчица" }, { est: "tort", ru: "торт" }, { est: "kook", ru: "пирожное / пирог" }, { est: "kringel", ru: "крендель" }, { est: "pannkoogid", ru: "блины" }, { est: "šokolaad", ru: "шоколад" }, { est: "komm", ru: "конфета" }, { est: "pulgakomm", ru: "леденец на палочке" }, { est: "küpsis", ru: "печенье" }, { est: "vahvel", ru: "вафля" }, { est: "jäätis", ru: "мороженое" }, { est: "kohuke", ru: "глазированный сырок" }, { est: "vahukoor", ru: "взбитые сливки" }, { est: "tarretis", ru: "желе" }, { est: "moos", ru: "варенье" }, { est: "mesi", ru: "мед" }, { est: "kompott", ru: "компот" }, { est: "rosin", ru: "изюм" }, { est: "dattel", ru: "датик" }, { est: "piparkook", ru: "пипаркоок / имбирное печенье" }, { est: "vesi", ru: "вода" }, { est: "mineraalvesi", ru: "минеральная вода" }, { est: "piim", ru: "молоко" }, { est: "keefir", ru: "кефир" }, { est: "tee", ru: "чай" }, { est: "kakao", ru: "какао" }, { est: "kohv", ru: "кофе" }, { est: "kohvikoor", ru: "сливки для кофе" }, { est: "mahl", ru: "сок" }, { est: "limonaad", ru: "лимонад" }, { est: "morss", ru: "морс" }, { est: "kali", ru: "квас" }, { est: "šampanja", ru: "шампанское" }, { est: "vein", ru: "вино" }, { est: "õlu", ru: "пиво" }, { est: "kokteil", ru: "коктейль" }
+    ],
+    tooriistad: [
+        { est: "labidas", ru: "лопата" }, { est: "reha", ru: "грабли" }, { est: "kirves", ru: "топор" }, { est: "saag", ru: "пила" }, { est: "haamer", ru: "молоток" }, { est: "puur", ru: "дрель / сверло" }, { est: "nael", ru: "гвоздь" }, { est: "käru", ru: "тачка" }, { est: "kruvi", ru: "винт / шуруп" }, { est: "kruvikeeraja", ru: "отвертка" }, { est: "mutter", ru: "гайка" }, { est: "mutrivõti", ru: "гаечный ключ" }, { est: "muruniiduk", ru: "газонокосилка" }
+    ],
+    vannituba: [
+        { est: "vann", ru: "ванна" }, { est: "dušš", ru: "душ" }, { est: "kraanikauss", ru: "раковина" }, { est: "kraan", ru: "кран" }, { est: "rätik", ru: "полотенце" }, { est: "dušikardin", ru: "шторка для душа" }, { est: "hambapasta", ru: "зубная паста" }, { est: "hambahari", ru: "зубная щетка" }, { est: "hambaniit", ru: "зубная нить" }, { est: "seep", ru: "мыло" }, { est: "seebialus", ru: "мыльница" }, { est: "peegel", ru: "зеркало" }, { est: "wc-pott", ru: "унитаз" }, { est: "wc-hari", ru: "ершик для туалета" }, { est: "wc-paber", ru: "туалетная бумага" }, { est: "matt", ru: "коврик" }
+    ],
+    varvid: [
+        { est: "must", ru: "черный" }, { est: "valge", ru: "белый" }, { est: "punane", ru: "красный" }, { est: "roheline", ru: "зеленый" }, { est: "kollane", ru: "желтый" }, { est: "sinine", ru: "синий" }, { est: "pruun", ru: "коричневый" }, { est: "roosa", ru: "розовый" }, { est: "oranž", ru: "оранжевый" }, { est: "hall", ru: "серый" }, { est: "lilla", ru: "фиолетовый" }, { est: "kuldne", ru: "золотой" }, { est: "hõbedane", ru: "серебряный" }
+    ]
+}; 
+
+let gameWords = []; 
+let currentWordIndex = 0; 
+let correctCount = 0; 
+let totalAnswered = 0; 
+let isInfinite = false; 
+let maxWords = 10; 
+let currentDirection = "est-ru"; 
+let currentGameMode = "write"; 
+let selectedCategory = "all"; 
+
+function shuffle(array) {
+    for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+    }
+    return array;
+}
+
+function startGame() { 
+    selectedCategory = document.getElementById("category-select").value; 
+    currentDirection = document.getElementById("direction").value; 
+    currentGameMode = document.getElementById("game-mode").value; 
+    const countValue = document.getElementById("word-count").value;
+
+    let sourceWords = [];
+    if (selectedCategory === "all") {
+        for (let key in database) {
+            sourceWords = sourceWords.concat(database[key]);
+        }
+    } else {
+        sourceWords = [...database[selectedCategory]];
+    }
+
+    if (sourceWords.length === 0) {
+        alert("В выбранной категории нет слов!");
+        return;
+    }
+
+    shuffle(sourceWords);
+
+    if (countValue === "infinite") {
+        isInfinite = true;
+        maxWords = sourceWords.length;
+        gameWords = sourceWords;
+    } else {
+        isInfinite = false;
+        maxWords = parseInt(countValue);
+        if (maxWords > sourceWords.length) {
+            maxWords = sourceWords.length;
+        }
+        gameWords = sourceWords.slice(0, maxWords);
+    }
+
+    currentWordIndex = 0;
+    correctCount = 0;
+    totalAnswered = 0;
+
+    document.getElementById("setup-screen").classList.add("hidden");
+    document.getElementById("game-screen").classList.remove("hidden");
+
+    if (currentGameMode === "write") {
+        document.getElementById("write-block").classList.remove("hidden");
+        document.getElementById("choice-block").classList.add("hidden");
+    } else {
+        document.getElementById("write-block").classList.add("hidden");
+        document.getElementById("choice-block").classList.remove("hidden");
+    }
+
+    showWord();
+}
+
+function showWord() {
+    if (currentWordIndex >= maxWords) {
+        endGame();
+        return;
+    }
+
+    document.getElementById("feedback").innerText = "";
+    document.getElementById("user-input").value = "";
+    
+    document.getElementById("score-display").innerText = `Правильно: ${correctCount} / ${totalAnswered}`;
+    document.getElementById("progress-display").innerText = `Слово: ${currentWordIndex + 1} из ${maxWords}`;
+
+    const currentWord = gameWords[currentWordIndex];
+    
+    if (currentDirection === "est-ru") {
+        document.getElementById("word-to-translate").innerText = currentWord.est;
+    } else {
+        document.getElementById("word-to-translate").innerText = currentWord.ru;
+    }
+
+    if (currentGameMode === "choice") {
+        generateOptions(currentWord);
+    } else {
+        setTimeout(() => { document.getElementById("user-input").focus(); }, 50);
+    }
+}
+
+function generateOptions(correctWord) {
+    const choiceBlock = document.getElementById("choice-block");
+    choiceBlock.innerHTML = "";
+
+    const correctTranslation = currentDirection === "est-ru" ? correctWord.ru : correctWord.est;
+
+    let allTranslations = gameWords.map(w => currentDirection === "est-ru" ? w.ru : w.est);
+    allTranslations = [...new Set(allTranslations)];
+    allTranslations = allTranslations.filter(t => t !== correctTranslation);
+
+    shuffle(allTranslations);
+    const options = allTranslations.slice(0, 3);
+    options.push(correctTranslation);
+    shuffle(options);
+
+    options.forEach(option => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.innerText = option;
+        btn.onclick = () => checkChoiceAnswer(option, correctTranslation);
+        choiceBlock.appendChild(btn);
+    });
+}
+
+function checkAnswer() {
+    const userInput = document.getElementById("user-input").value.trim().toLowerCase();
+    const currentWord = gameWords[currentWordIndex];
+    const correctTranslation = (currentDirection === "est-ru" ? currentWord.ru : currentWord.est).toLowerCase();
+
+    totalAnswered++;
+
+    if (userInput === correctTranslation) {
+        correctCount++;
+        showFeedback(true, "Правильно!");
+    } else {
+        showFeedback(false, `Ошибка! Правильно: ${currentDirection === "est-ru" ? currentWord.ru : currentWord.est}`);
+    }
+
+    currentWordIndex++;
+    setTimeout(showWord, 2000);
+}
+
+function checkChoiceAnswer(selectedOption, correctTranslation) {
+    totalAnswered++;
+
+    const buttons = document.querySelectorAll(".option-btn");
+    buttons.forEach(b => b.disabled = true);
+
+    if (selectedOption === correctTranslation) {
+        correctCount++;
+        showFeedback(true, "Правильно!");
+    } else {
+        showFeedback(false, `Ошибка! Правильно: ${correctTranslation}`);
+    }
+
+    currentWordIndex++;
+    setTimeout(showWord, 2000);
+}
+
+function showFeedback(isCorrect, text) {
+    const feedback = document.getElementById("feedback");
+    feedback.innerText = text;
+    if (isCorrect) {
+        feedback.className = "feedback correct";
+    } else {
+        feedback.className = "feedback wrong";
+    }
+}
+
+function handleKeyPress(event) {
+    if (event.key === "Enter") {
+        checkAnswer();
+    }
+}
+
+function endGame() {
+    document.getElementById("word-to-translate").innerText = "Тренировка окончена!";
+    document.getElementById("write-block").classList.add("hidden");
+    document.getElementById("choice-block").classList.add("hidden");
+    document.getElementById("feedback").innerText = "";
+    document.getElementById("score-display").innerText = `Итог: ${correctCount} из ${totalAnswered}`;
+    document.getElementById("progress-display").innerText = "Отличная работа!";
+}
+
+function resetGame() {
+    document.getElementById("setup-screen").classList.remove("hidden");
+    document.getElementById("game-screen").classList.add("hidden");
+}
+</script> 
+</body> 
+</html>
